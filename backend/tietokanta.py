@@ -45,3 +45,16 @@ def pelaajan_tarkistus(yhteys,matkustaja):
     kursori.execute(sql_tarkistus)
     tarkistus = kursori.fetchone()
     return tarkistus
+
+def matkalaukun_haku(yhteys, matkustaja):
+    kursori = yhteys.cursor()
+    sql_laukku_haku=f"select luggage from game where screen_name='{matkustaja}'"
+    kursori.execute(sql_laukku_haku)
+    tarkistus2 = kursori.fetchone()
+    return tarkistus2
+
+def matkalaukku_update (yhteys, matkustaja, matkalaukut):
+    kursori = yhteys.cursor()
+    sql_matkalaukku = f"Update game set luggage = {matkalaukut} where screen_name='{matkustaja}'"
+    kursori.execute(sql_matkalaukku)
+    return matkalaukut
