@@ -4,14 +4,32 @@ import mysql.connector
 
 def luo_yhteys():
     return mysql.connector.connect(
-         host='127.0.0.1',
-         port= 3306,
-         database='flight_game',
-         user='root',
+        host='127.0.0.1',
+        port=3306,
+        database='flight_game',
+        user='root',
         password="kissa12",
-         autocommit=True,
-        use_pure = True
-         )
+        autocommit=True,
+        use_pure=True
+    )
+
+
+
+def lipun_haku(yhteys, matkustaja):
+    kursori = yhteys.cursor()
+    sql = "select has_ticket from game where screen_name=%s"
+    kursori.execute(sql, (matkustaja,))
+    tulos = kursori.fetchone()
+    kursori.close()
+    return tulos
+
+
+def lipun_update(yhteys, matkustaja, arvo):
+    kursori = yhteys.cursor()
+    sql = "update game set has_ticket=%s where screen_name=%s"
+    kursori.execute(sql, (arvo, matkustaja))
+    kursori.close()
+
 
 
 def pelaajan_lisays(yhteys,matkustaja):
