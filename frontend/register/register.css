@@ -9,13 +9,13 @@ br{
     display: none;
 }
 h1{
-    font-size: 4rem;
+    font-size: 3rem;
     letter-spacing: 1rem;
     margin-bottom: 4rem;
 }
 
 #username{
-    width: 15%;
+    width: 17%;
     padding: 0.5rem 1rem;
     font-size: 1.5rem;
     border: solid 1px #ccc;
@@ -25,7 +25,7 @@ h1{
 
 }
 #button{
-    width: 5%;
+    width: 8%;
     padding: 0.5rem 1rem;
     border-radius: 5rem;
     font-size: 1rem;
