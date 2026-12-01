@@ -45,3 +45,19 @@ def pelaajan_tarkistus(yhteys,matkustaja):
     kursori.execute(sql_tarkistus)
     tarkistus = kursori.fetchone()
     return tarkistus
+
+def lentokentta(kentta_syote):
+    yhteys = luo_yhteys()
+    kursori = yhteys.cursor()
+    sql = (f"SELECT ident,name,latitude_deg,longitude_deg FROM airport WHERE ident = "
+           f"'{kentta_syote}' OR name like '%{kentta_syote}%'")
+    kursori.execute(sql)
+    tulos = kursori.fetchone()
+    return tulos
+
+def sijainnin_paivitys(sijainti, matkustaja):
+    yhteys = luo_yhteys()
+    kursori = yhteys.cursor()
+    sql_haku_lk = f"UPDATE game SET location = '{sijainti}' WHERE screen_name = '{matkustaja}'"
+    kursori.execute(sql_haku_lk)
+    return matkustaja
