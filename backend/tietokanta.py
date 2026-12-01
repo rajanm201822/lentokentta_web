@@ -46,15 +46,18 @@ def pelaajan_tarkistus(yhteys,matkustaja):
     tarkistus = kursori.fetchone()
     return tarkistus
 
-def matkalaukun_haku(yhteys, matkustaja):
+def lentokentta(kentta_syote):
+    yhteys = luo_yhteys()
     kursori = yhteys.cursor()
-    sql_laukku_haku=f"select luggage from game where screen_name='{matkustaja}'"
-    kursori.execute(sql_laukku_haku)
-    tarkistus2 = kursori.fetchone()
-    return tarkistus2
+    sql = (f"SELECT ident,name,latitude_deg,longitude_deg FROM airport WHERE ident = "
+           f"'{kentta_syote}' OR name like '%{kentta_syote}%'")
+    kursori.execute(sql)
+    tulos = kursori.fetchone()
+    return tulos
 
-def matkalaukku_update (yhteys, matkustaja, matkalaukut):
+def sijainnin_paivitys(sijainti, matkustaja):
+    yhteys = luo_yhteys()
     kursori = yhteys.cursor()
-    sql_matkalaukku = f"Update game set luggage = {matkalaukut} where screen_name='{matkustaja}'"
-    kursori.execute(sql_matkalaukku)
-    return matkalaukut
+    sql_haku_lk = f"UPDATE game SET location = '{sijainti}' WHERE screen_name = '{matkustaja}'"
+    kursori.execute(sql_haku_lk)
+    return matkustaja

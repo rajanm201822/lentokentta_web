@@ -1,6 +1,6 @@
-from flask import Flask
+from flask import Flask,request,jsonify
 from flask_cors import CORS
-from tietokanta import luo_yhteys, lipun_update
+from tietokanta import luo_yhteys, lipun_update,sijainnin_paivitys,lentokentta
 
 app = Flask(__name__)
 CORS(app)
@@ -16,6 +16,25 @@ def ticket(matkustaja, arvo):
     yhteys.close()
     return {"nimi": matkustaja, "has_ticket": arvo}
 
+@app.route('/lentokentta',methods=['POST'])
+def hae_kentta():
+    data = request.get_json()
+    hakusana= data.get("kentta")
+    matkustaja= data.get("username")
+    tulos=lentokentta(hakusana)
+    if not tulos:
+        return jsonify(None)
+    if matkustaja:
+        sijainnin_paivitys(tulos[0],matkustaja)
+
+    return jsonify({
+        "ident": tulos[0],
+        "name": tulos[1],
+        "latitude_deg": tulos[2],
+        "longitude_deg":tulos[3]
+
+
+    })
 
 if __name__ == '__main__':
-    app.run(port=3000)
+    app.run(use_reloader=True, host='127.0.0.1', port=3000)
