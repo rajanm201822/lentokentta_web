@@ -8,16 +8,13 @@ const world = Globe()(document.getElementById('maapallo'))
     .pointAltitude(0.08)
     .pointRadius(0.6);
 
+
 const input = document.getElementById('kentta');
 const nappi = document.getElementById('hae_nappi');
+const jatkaLinkki=document.getElementById('jatka');
 
-nappi.addEventListener('click', (e) => {
-    const hakusana=input.value
-    if(hakusana){
-        haeKentta(hakusana)
-    }
 
-})
+
 async function haeKentta(hakusana){
     const matkustaja = localStorage.getItem('username')
     const vastaus = await fetch('http://127.0.0.1:3000/lentokentta', {
@@ -39,5 +36,18 @@ async function haeKentta(hakusana){
             lng: kentta.longitude_deg,
             altitude: 1.5
         }, 1000);
+        jatkaLinkki.style.display = 'inline-block'
    }
+    else{
+            jatkaLinkki.style.display = 'none';
+            console.log("Ei löytynyt lentokenttaa")
+       }
 }
+
+nappi.addEventListener('click', (e) => {
+    const hakusana=input.value
+    if(hakusana){
+        haeKentta(hakusana)
+    }
+
+})

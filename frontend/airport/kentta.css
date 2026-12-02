@@ -1,0 +1,9 @@
+#maapallo{
+    position:fixed;
+    width:100%;
+    height:100%;
+}
+#hakupalkki{
+    position:fixed;
+    align-items:center;
+}
