@@ -1,19 +1,15 @@
 import mysql.connector
 
-
-
 def luo_yhteys():
     return mysql.connector.connect(
         host='127.0.0.1',
         port=3306,
         database='flight_game',
         user='root',
-        password="kissa12",
+        password="tietokone020",
         autocommit=True,
         use_pure=True
     )
-
-
 
 def lipun_haku(yhteys, matkustaja):
     kursori = yhteys.cursor()
@@ -45,6 +41,19 @@ def pelaajan_tarkistus(yhteys,matkustaja):
     kursori.execute(sql_tarkistus)
     tarkistus = kursori.fetchone()
     return tarkistus
+
+def matkalaukun_haku(yhteys, matkustaja):
+    kursori = yhteys.cursor()
+    sql_laukku_haku=f"select luggage from game where screen_name='{matkustaja}'"
+    kursori.execute(sql_laukku_haku)
+    tarkistus2 = kursori.fetchone()
+    return tarkistus2
+
+def matkalaukku_update (yhteys, matkustaja, matkalaukut):
+    kursori = yhteys.cursor()
+    sql_matkalaukku = f"Update game set luggage = {matkalaukut} where screen_name='{matkustaja}'"
+    kursori.execute(sql_matkalaukku)
+    return matkalaukut
 
 def lentokentta(kentta_syote):
     yhteys = luo_yhteys()
