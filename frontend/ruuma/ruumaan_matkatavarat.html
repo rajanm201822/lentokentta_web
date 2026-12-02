@@ -6,9 +6,31 @@
     <script src="ruumaan_matkatavarat.js" defer></script>
 </head>
 <body>
+    <div id="kysymys1">
+        <p id="ruumakysymys">Tuleeko ruumaan matkatavara?</p>
+        <button id="joo">Joo</button>
+        <button id="ei">Ei</button>
+    </div>
+
+    <div id="kysymys2" hidden>
+        <p id="määräkysymys">Anna laukun määrä (1-10)</p>
+        <label for="laukun_määrä">Laukun määrä</label>
+        <input type="number" id="laukun_määrä" min="1" max="10"><br>
+        <button id="syötä_määrä">Syötä</button>
+    </div>
+
+    <div id="kysymys3" hidden>
+        <p id="painokysymys">Anna laukkujen paino (kg) (1-23)</p>
+        <label for="laukun_paino">Laikun paino</label>
+        <input type="number" id="laukun_paino" min="1" max="23"><br>
+        <button id="syötä_paino">Syötä</button>
+    </div>
+
     <p id="username"></p>
     <p id="laukku"></p>
     <p id="paino"></p>
     <p id="teksti"></p>
+
+    <button id="jatka" hidden="">Jatka</button>
 </body>
 </html>
