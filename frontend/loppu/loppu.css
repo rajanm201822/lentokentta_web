@@ -1,16 +1,19 @@
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin-top: 60px;
-}
 
-p {
-    font-size: 20px;
-}
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding-top: 60px;
+        min-height: 100vh;
+        background: linear-gradient(to bottom, #1e3c72, #2a5298, #87ceeb);
+        color: white;
+    }
 
-button {
-    font-size: 18px;
-    padding: 10px 30px;
-    margin: 10px;
-    cursor: pointer;
-}
+    button {
+        font-size: 18px;
+        padding: 10px 30px;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+    }

@@ -15,3 +15,4 @@ function eiLippua() {
     document.getElementById("vastaus").textContent = "Ei ole lippua! Et voi jatkaa peliä.";
     tallenna(0);
 }
+
