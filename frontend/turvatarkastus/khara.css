@@ -89,3 +89,21 @@ button:disabled {
 .ok { color: #7dffb0; }
 .virhe { color: #ff9a8f; }
 
+.kielletyt {
+    background: rgba(192, 57, 43, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    padding: 8px 16px;
+    margin: 16px 0;
+}
+
+#kielletytlista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+}
+
+#kielletytlista li {
+    padding: 4px 0;
+}
+

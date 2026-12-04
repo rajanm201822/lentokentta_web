@@ -23,3 +23,24 @@ body {
         margin-top: 30px;
         font-size: 20px;
     }
+
+    .registerlinkki {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.registerlinkki:hover {
+    text-decoration: underline;
+}
+
+#screen_name {
+    font-size: 18px;
+    padding: 12px 16px;
+    width: 260px;
+    border: none;
+    border-radius: 8px;
+}

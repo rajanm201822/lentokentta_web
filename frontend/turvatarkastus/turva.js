@@ -12,6 +12,13 @@ const tyhja = document.getElementById("tyhja");
 const tarkastaNappi = document.getElementById("tarkastanappi");
 const tulos = document.getElementById("tulos");
 const jatkaLinkki = document.getElementById("jatkalinkki");
+const kielletytLista = document.getElementById("kielletytlista");
+
+laitonLista.forEach((esine) => {
+    const li = document.createElement("li");
+    li.textContent = esine;
+    kielletytLista.appendChild(li);
+});
 
 async function paivitaSecurity(security) {
     try {
