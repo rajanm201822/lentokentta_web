@@ -1,4 +1,4 @@
-const laitonLista = ["aseet", "räjähteet", "huumeet", "piraatkit"];
+const laitonLista = ["aseet", "räjähteet", "huumeet"];
 let matkalaukku = [];
 let lukittu = false;
 
