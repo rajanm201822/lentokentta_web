@@ -1,7 +1,6 @@
 from flask import Flask,request,jsonify
 from flask_cors import CORS
-from tietokanta import luo_yhteys, lipun_update, sijainnin_paivitys, lentokentta, turvatarkastus_haku, turvatarkastus_update
-
+from tietokanta import luo_yhteys, lipun_update, sijainnin_paivitys, lentokentta
 app = Flask(__name__)
 CORS(app)
 

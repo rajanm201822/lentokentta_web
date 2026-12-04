@@ -3,10 +3,15 @@ const world = Globe()(document.getElementById('maapallo'))
     .backgroundImageUrl('https://unpkg.com/three-globe/example/img/night-sky.png')
     .pointLat('latitude_deg')
     .pointLng('longitude_deg')
-    .pointLabel(d => `${d.name} (${d.ident})`)
     .pointColor(() => '#ffaa00')
     .pointAltitude(0.08)
-    .pointRadius(0.6);
+    .pointRadius(0.6)
+    .labelLat('latitude_deg')
+    .labelLng('longitude_deg')
+    .labelText(d => `${d.name} (${d.ident})`)
+    .labelSize(1.5)
+    .labelColor(() => '#ffffff')
+    .labelAltitude(0.09);
 
 
 const input = document.getElementById('kentta');
@@ -31,6 +36,7 @@ async function haeKentta(hakusana){
 
    if (kentta && kentta.latitude_deg) {
         world.pointsData([kentta]);
+        world.labelsData([kentta]);
         world.pointOfView({
             lat: kentta.latitude_deg,
             lng: kentta.longitude_deg,
@@ -39,6 +45,8 @@ async function haeKentta(hakusana){
         jatkaLinkki.style.display = 'inline-block'
    }
     else{
+            world.pointsData([])
+            world.labelsData([])
             jatkaLinkki.style.display = 'none';
             console.log("Ei löytynyt lentokenttaa")
        }
