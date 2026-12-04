@@ -6,9 +6,6 @@
     </content>
     <orderEntry type="jdk" jdkName="~\PycharmProjects\lentokentta_web\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="globe.gl" level="application" />
   </component>
-  <component name="PackageRequirementsSettings" />
-  <component name="PyDocumentationSettings" />
-  <component name="ReSTService" />
-  <component name="TestRunnerService" />
 </module>

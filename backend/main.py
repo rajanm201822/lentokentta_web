@@ -1,10 +1,19 @@
 from flask import Flask,request,jsonify
 from flask_cors import CORS
-from tietokanta import luo_yhteys, lipun_update,sijainnin_paivitys,lentokentta
+from tietokanta import luo_yhteys, lipun_update, sijainnin_paivitys, lentokentta, turvatarkastus_haku, turvatarkastus_update
 
 app = Flask(__name__)
 CORS(app)
 
+
+@app.route('/security/<matkustaja>')
+def hae_security(matkustaja):
+    yhteys = luo_yhteys()
+    tulos = turvatarkastus_haku(yhteys, matkustaja)
+    yhteys.close()
+    if not tulos:
+        return {"virhe": "pelaajaa ei löytynyt"}, 404
+    return {"nimi": matkustaja, "security": tulos[0]}
 
 @app.route('/ticket/<matkustaja>/<int:arvo>')
 def ticket(matkustaja, arvo):
@@ -36,5 +45,9 @@ def hae_kentta():
 
     })
 
+
+
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
+
+

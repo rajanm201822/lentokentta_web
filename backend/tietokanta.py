@@ -70,3 +70,11 @@ def sijainnin_paivitys(sijainti, matkustaja):
     sql_haku_lk = f"UPDATE game SET location = '{sijainti}' WHERE screen_name = '{matkustaja}'"
     kursori.execute(sql_haku_lk)
     return matkustaja
+
+def turvatarkastus_haku(yhteys, matkustaja):
+    kursori = yhteys.cursor()
+    sql = "select security from game where screen_name=%s"
+    kursori.execute(sql, (matkustaja,))
+    tulos = kursori.fetchone()
+    kursori.close()
+    return tulos

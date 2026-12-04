@@ -1,0 +1,91 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background: linear-gradient(to bottom, #1e3a70 0%, #2a5096 60%, #6fb1d6 100%);
+    background-attachment: fixed;
+
+}
+
+#jatkalinkki {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #2a4d9b;
+    color: white;
+    text-decoration: none;
+}
+
+#jatkalinkki[hidden] {
+    display: none;
+}
+
+.kortti {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 60px 16px;
+}
+
+#tavaralomake {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+#tavarainput {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+}
+
+/* Buttons: same as before */
+button {
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2a4d9b;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+#tavaralista {
+    list-style: none;
+    padding: 0;
+}
+
+#tavaralista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#tavaralista li button {
+    background: #c0392b;
+    padding: 4px 10px;
+}
+
+#tarkastanappi {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#tulos {
+    font-weight: bold;
+}
+
+.ok { color: #7dffb0; }
+.virhe { color: #ff9a8f; }
+

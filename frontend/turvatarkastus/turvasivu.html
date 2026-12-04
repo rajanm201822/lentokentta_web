@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turvatarkastus</title>
+    <link rel="stylesheet" href="khara.css">
+</head>
+<body>
+    <main class="kortti">
+        <h1>Turvatarkastus</h1>
+        <p>Pakkaa matkalaukkuusi tavarat ja mene tarkastukseen.</p>
+
+        <form id="tavaralomake">
+            <input type="text" id="tavarainput" placeholder="Esim passi" autocomplete="off">
+            <button type="submit">Lisää</button>
+        </form>
+
+        <h2>Matkalaukkusi sisältö:</h2>
+        <p id="tyhja">Ei vielä tavaroita.</p>
+        <ul id="tavaralista"></ul>
+
+        <button id="tarkastanappi">Tarkasta matkalaukku</button>
+        <p id="tulos"></p>
+        <a id="jatkalinkki" href="TÄHÄN_SEURAAVA_SIVU.html" hidden>Jatka peliin </a>
+    </main>
+
+    <script src="turva.js"></script>
+</body>
+</html>
