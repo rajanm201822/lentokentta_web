@@ -1,14 +1,52 @@
 from flask import Flask,request,jsonify
 from flask_cors import CORS
-from tietokanta import luo_yhteys, lipun_update, sijainnin_paivitys, lentokentta
+from tietokanta import (luo_yhteys,pelaajan_tarkistus,pelaajan_lisays
+,lipun_update,matkalaukku_update,matkalaukun_haku,turvatarkastus_update,check_turvatarkastus, sijainnin_paivitys, lentokentta)
 app = Flask(__name__)
 CORS(app)
 
+@app.route('/register', methods=['POST'])
+def register():
+    data=request.get_json()
+    matkustaja= data.get("username")
+
+    yhteys=luo_yhteys()
+
+    if pelaajan_tarkistus(yhteys,matkustaja):
+         return jsonify({"error": "pelaaja on jo olemassa"})
+
+    pelaajan_lisays(yhteys,matkustaja)
+    return jsonify({"message": f"matkustaja {matkustaja} luotu"})
+
+
+@app.route('/login', methods=['POST'])
+def login():
+    data=request.get_json()
+    matkustaja= data.get("username")
+
+    yhteys=luo_yhteys()
+
+    if not pelaajan_tarkistus(yhteys,matkustaja):
+         return jsonify({"error": "pelaaja ei löytynyt"})
+
+
+    return jsonify({"message": f"Tervetuloa {matkustaja}  peliin"})
+
+@app.route('/luggage', methods=['POST'])
+def luggage():
+    data = request.get_json()
+    matkustaja = data.get("username")
+    laukku_maara = data.get("luggage")
+    yhteys = luo_yhteys()
+
+    matkalaukku_update(yhteys, matkustaja, laukku_maara)
+
+    return jsonify({"message": "Matkatavarat päivitetty tietokantaan.", "luggage": laukku_maara})
 
 @app.route('/security/<matkustaja>')
 def hae_security(matkustaja):
     yhteys = luo_yhteys()
-    tulos = turvatarkastus_haku(yhteys, matkustaja)
+    tulos = check_turvatarkastus(yhteys, matkustaja)
     yhteys.close()
     if not tulos:
         return {"virhe": "pelaajaa ei löytynyt"}, 404

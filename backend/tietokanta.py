@@ -6,7 +6,7 @@ def luo_yhteys():
         port=3306,
         database='flight_game',
         user='root',
-        password="tietokone020",
+        password="kissa12",
         autocommit=True,
         use_pure=True
     )
@@ -71,10 +71,18 @@ def sijainnin_paivitys(sijainti, matkustaja):
     kursori.execute(sql_haku_lk)
     return matkustaja
 
-def turvatarkastus_haku(yhteys, matkustaja):
+
+def turvatarkastus_update(security,matkustaja):
+    yhteys = luo_yhteys()
     kursori = yhteys.cursor()
-    sql = "select security from game where screen_name=%s"
-    kursori.execute(sql, (matkustaja,))
-    tulos = kursori.fetchone()
-    kursori.close()
-    return tulos
+    sql_update = f"UPDATE game SET security = {security} where screen_name='{matkustaja}'"
+    kursori.execute(sql_update)
+    kursori.fetchone()
+    return matkustaja
+
+def check_turvatarkastus (matkustaja):
+    yhteys = luo_yhteys()
+    kursori = yhteys.cursor()
+    sql_select = f"select security from game where screen_name='{matkustaja}'"
+    kursori.execute(sql_select)
+    return kursori.fetchone()
