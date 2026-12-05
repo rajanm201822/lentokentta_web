@@ -1,10 +1,27 @@
 from flask import Flask,request,jsonify
 from flask_cors import CORS
-from tietokanta import luo_yhteys, lipun_update, sijainnin_paivitys, lentokentta, turvatarkastus_haku, turvatarkastus_update
+from tietokanta import luo_yhteys, pelaajan_lisays, pelaajan_tarkistus, lipun_update, sijainnin_paivitys, lentokentta, turvatarkastus_haku, turvatarkastus_update
 app = Flask(__name__)
 CORS(app)
 
 
+@app.route('/register', methods=['POST'])
+def register():
+    data=request.get_json()
+    matkustaja= data.get("username")
+    yhteys=luo_yhteys()
+    if pelaajan_tarkistus(yhteys,matkustaja):
+         return jsonify({"error": "pelaaja on jo olemassa"})
+    pelaajan_lisays(yhteys,matkustaja)
+    return jsonify({"message": f"matkustaja {matkustaja} luotu"})
+@app.route('/login', methods=['POST'])
+def login():
+    data=request.get_json()
+    matkustaja= data.get("username")
+    yhteys=luo_yhteys()
+    if not pelaajan_tarkistus(yhteys,matkustaja):
+         return jsonify({"error": "pelaaja ei löytynyt"})
+    return jsonify({"message": f"Tervetuloa {matkustaja}  peliin"})
 @app.route('/security/<matkustaja>')
 def hae_security(matkustaja):
     yhteys = luo_yhteys()
