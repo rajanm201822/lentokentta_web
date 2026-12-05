@@ -22,7 +22,9 @@ document.getElementById("button").addEventListener('click',async()  => {
         viesti.textContent=data.message
         localStorage.setItem("matkustaja",username)
 
-            location.href = "/lentokentta_web/frontend/intro_fe/intro.html";
+            setTimeout(() => {
+        location.href = "/lentokentta_web/frontend/intro_fe/intro.html";
+        }, 2500);
 
     }
 });

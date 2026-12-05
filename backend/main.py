@@ -72,7 +72,23 @@ def hae_kentta():
 
     })
 
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    matkustaja = data.get("username")
+    if not matkustaja:
+        return {"error": "Syötä matkustaja"}
 
+    yhteys = luo_yhteys()
+    kursori = yhteys.cursor()
+    kursori.execute("select screen_name from game where screen_name=%s", (matkustaja,))
+    tulos = kursori.fetchone()
+    kursori.close()
+    yhteys.close()
+
+    if not tulos:
+        return {"error": "Matkustajaa ei löytynyt"}
+    return {"message": f"Matkustaja löytyi\nPeli alkaa olet valinnut {matkustaja} nimeksesi!"}
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)

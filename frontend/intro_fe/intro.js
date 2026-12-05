@@ -8,11 +8,12 @@ function tallenna(arvo) {
 
 function intro() {
     document.getElementById("vastaus").textContent = "Sinulla on lippu! Pääset jatkamaan peliä.";
+    document.getElementById("jatkalinkki").hidden = false;
     tallenna(1);
 }
 
 function eiLippua() {
     document.getElementById("vastaus").textContent = "Ei ole lippua! Et voi jatkaa peliä.";
+    document.getElementById("jatkalinkki").hidden = true;
     tallenna(0);
 }
-
