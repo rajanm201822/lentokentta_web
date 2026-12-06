@@ -1,5 +1,5 @@
 function tallenna(arvo) {
-    const nimi = localStorage.getItem("screen_name");
+    const nimi = localStorage.getItem("username");
     fetch("http://127.0.0.1:3000/ticket/" + nimi + "/" + arvo)
         .then(vastaus => vastaus.json())
         .then(data => console.log(data))
