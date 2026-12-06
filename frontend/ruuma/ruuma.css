@@ -48,9 +48,9 @@ body:has(#kysymys3:not([hidden])) #kisu {
 
 @keyframes kisukurkistaa {
     0%   { transform: translateY(110%) rotate(-8deg); }
-    20%  { transform: translateY(12%) rotate(-8deg); }   /* nousee esiin */
-    55%  { transform: translateY(12%) rotate(-8deg); }   /* odottaa */
-    100% { transform: translateY(110%) rotate(-8deg); }  /* häipyy hitaasti */
+    20%  { transform: translateY(12%) rotate(-8deg); }
+    55%  { transform: translateY(12%) rotate(-8deg); }
+    100% { transform: translateY(110%) rotate(-8deg); }
 }
 
 
