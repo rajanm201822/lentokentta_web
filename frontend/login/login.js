@@ -4,7 +4,8 @@ document.getElementById("button").addEventListener('click',async()  => {
     const viesti =document.getElementById("viesti1")
 
     if (!username){
-    viesti.textContent= "syötä matkustaja"
+        viesti.textContent= "syötä matkustaja"
+        return
 
 }
 
@@ -20,7 +21,7 @@ document.getElementById("button").addEventListener('click',async()  => {
     }
     else{
         viesti.textContent=data.message
-        localStorage.setItem("matkustaja",username)
+        localStorage.setItem("username",username)
 
             setTimeout(() => {
         location.href = "/lentokentta_web/frontend/intro_fe/intro.html";
