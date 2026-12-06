@@ -1,9 +1,9 @@
-const laitonLista = ["aseet", "räjähteet", "huumeet", "piraatkit"];
+const laitonLista = ["aseet", "räjähteet", "huumeet"];
 let matkalaukku = [];
 let lukittu = false;
 
 
-const matkustaja = localStorage.getItem("username");
+const matkustaja = localStorage.getItem("matkustaja");
 
 const lomake = document.getElementById("tavaralomake");
 const input = document.getElementById("tavarainput");
@@ -51,6 +51,22 @@ function piirraLista() {
         li.appendChild(poista);
         lista.appendChild(li);
     });
+
+    paivitaTila();
+}
+
+function paivitaTila() {
+    if (lukittu) return;
+
+    const onLaiton = matkalaukku.some((t) => laitonLista.includes(t));
+
+    // Tarkasta-nappi toimii vain, kun laittomia esineitä ei ole
+    tarkastaNappi.disabled = onLaiton;
+
+    if (!onLaiton) {
+        tulos.textContent = "";
+        tulos.className = "";
+    }
 }
 
 function lukitse() {
@@ -73,16 +89,14 @@ lomake.addEventListener("submit", (e) => {
     input.focus();
 
 
+    piirraLista();
+
     if (laitonLista.includes(tavara)) {
-        lukitse();
         tulos.textContent = `"${tavara}" ei ole sallittua, et pääse!`;
         tulos.className = "virhe";
         paivitaSecurity(0);
     }
-
-    piirraLista();
 });
-
 
 tarkastaNappi.addEventListener("click", () => {
     if (lukittu) return;

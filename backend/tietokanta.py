@@ -6,7 +6,7 @@ def luo_yhteys():
         port=3306,
         database='flight_game',
         user='root',
-        password="tietokone020",
+        password="kissa12",
         autocommit=True,
         use_pure=True
     )
@@ -78,3 +78,9 @@ def turvatarkastus_haku(yhteys, matkustaja):
     tulos = kursori.fetchone()
     kursori.close()
     return tulos
+
+def turvatarkastus_update(yhteys, matkustaja, arvo):
+    kursori = yhteys.cursor()
+    sql = "update game set security=%s where screen_name=%s"
+    kursori.execute(sql, (arvo, matkustaja))
+    kursori.close()

@@ -63,7 +63,7 @@ function Ruuma() {
     });
 
     jatka.addEventListener("click", () => {
-        window.location.href = "../turvatarkastus/turvatarkastus.html";
+        location.href = "../turvatarkastus/turvasivu.html";
     })
 }
 

@@ -11,7 +11,20 @@ const world = Globe()(document.getElementById('maapallo'))
     .labelText(d => `${d.name} (${d.ident})`)
     .labelSize(1.5)
     .labelColor(() => '#ffffff')
-    .labelAltitude(0.09);
+    .labelAltitude(0.09)
+    .ringLat('latitude_deg')
+    .ringLng('longitude_deg')
+    .ringColor(() => t => `rgba(255, 170, 0, ${1 - t})`)
+    .ringMaxRadius(4)
+    .ringPropagationSpeed(2)
+    .ringRepeatPeriod(1200)
+    .atmosphereColor('#3a86ff')
+    .atmosphereAltitude(0.2);
+
+
+world.controls().autoRotate = true
+world.controls().autoRotateSpeed=0.7
+
 
 
 const input = document.getElementById('kentta');
@@ -35,8 +48,10 @@ async function haeKentta(hakusana){
     const kentta = await vastaus.json();
 
    if (kentta && kentta.latitude_deg) {
+        world.controls().autoRotate = false
         world.pointsData([kentta]);
         world.labelsData([kentta]);
+        world.ringsData([kentta]);
         world.pointOfView({
             lat: kentta.latitude_deg,
             lng: kentta.longitude_deg,
@@ -45,8 +60,7 @@ async function haeKentta(hakusana){
         jatkaLinkki.style.display = 'inline-block'
    }
     else{
-            world.pointsData([])
-            world.labelsData([])
+
             jatkaLinkki.style.display = 'none';
             console.log("Ei löytynyt lentokenttaa")
        }
@@ -57,5 +71,4 @@ nappi.addEventListener('click', (e) => {
     if(hakusana){
         haeKentta(hakusana)
     }
-
 })

@@ -23,3 +23,44 @@ body {
         margin-top: 30px;
         font-size: 20px;
     }
+
+    #kisu {
+    position: fixed;
+    right: 24px;
+    bottom: 0;
+    width: 160px;
+    pointer-events: none;
+    z-index: 10;
+    transform: translateY(110%) rotate(-8deg);
+    transform-origin: bottom right;
+}
+
+#kisu svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+body:has(#kysymys3:not([hidden])) #kisu {
+    animation: kisukurkistaa 8s ease-in-out forwards;
+}
+
+@keyframes kisukurkistaa {
+    0%   { transform: translateY(110%) rotate(-8deg); }
+    20%  { transform: translateY(12%) rotate(-8deg); }   /* nousee esiin */
+    55%  { transform: translateY(12%) rotate(-8deg); }   /* odottaa */
+    100% { transform: translateY(110%) rotate(-8deg); }  /* häipyy hitaasti */
+}
+
+
+.silma {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rapsaus 3s infinite;
+}
+
+@keyframes rapsaus {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(0.1); }
+}

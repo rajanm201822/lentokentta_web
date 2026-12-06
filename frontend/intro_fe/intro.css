@@ -22,3 +22,52 @@
         margin-top: 30px;
         font-size: 20px;
     }
+
+    #jatkalinkki {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 28px;
+    font-size: 18px;
+    border-radius: 8px;
+    background: #f0f0f0;
+    color: black;
+    text-decoration: none;
+}
+
+#jatkalinkki[hidden] {
+    display: none;
+}
+
+#lentokone {
+    position: fixed;
+    top: 18%;
+    left: 0;
+    font-size: 80px;
+    z-index: 0;
+    pointer-events: none;
+    animation: lenna 5s linear infinite;
+}
+
+#lentokone span {
+    display: inline-block;
+    transform: rotate(45deg);
+    animation: keinu 1s ease-in-out infinite alternate;
+}
+
+/* The plane flies from left to right */
+@keyframes lenna {
+    0%   { transform: translateX(-120px); }
+    100% { transform: translateX(100vw); }
+}
+
+/* Small up-and-down wobble */
+@keyframes keinu {
+    0%   { transform: translateY(-8px) rotate(45deg); }
+    100% { transform: translateY(8px) rotate(45deg); }
+}
+
+/* Texts and buttons stay in front of the plane */
+h1, p, button, a {
+    position: relative;
+    z-index: 1;
+}
