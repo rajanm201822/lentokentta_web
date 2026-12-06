@@ -3,7 +3,7 @@ let matkalaukku = [];
 let lukittu = false;
 
 
-const matkustaja = localStorage.getItem("matkustaja");
+const matkustaja = localStorage.getItem("username");
 
 const lomake = document.getElementById("tavaralomake");
 const input = document.getElementById("tavarainput");

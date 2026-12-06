@@ -55,7 +55,7 @@ function Ruuma() {
             await fetch("http://127.0.0.1:3000/luggage", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({username: username, luggage: laukku})
+                body: JSON.stringify({username: username, luggage: 1})
             });
         } else {
             document.getElementById("teksti").innerHTML = `Anna sopiva laukun painon määrä.`;
