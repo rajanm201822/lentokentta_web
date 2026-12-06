@@ -22,7 +22,7 @@ def login():
     yhteys=luo_yhteys()
     if not pelaajan_tarkistus(yhteys,matkustaja):
          return jsonify({"error": "pelaaja ei löytynyt"})
-    return jsonify({"message": f"Tervetuloa {matkustaja}  peliin"})
+    return jsonify({"message":  f"Matkustaja löytyi\nPeli alkaa olet valinnut {matkustaja} nimeksesi!"})
 @app.route('/security/<matkustaja>')
 def hae_security(matkustaja):
     yhteys = luo_yhteys()
