@@ -31,8 +31,8 @@ const input = document.getElementById('kentta');
 const nappi = document.getElementById('hae_nappi');
 const jatkaLinkki=document.getElementById('jatka');
 
-
-
+let nykyinenIcao =localStorage.getItem('icao') || 'EFHK';
+haeKentta(nykyinenIcao)
 async function haeKentta(hakusana){
     const matkustaja = localStorage.getItem('username')
     const vastaus = await fetch('http://127.0.0.1:3000/lentokentta', {
@@ -58,7 +58,9 @@ async function haeKentta(hakusana){
             altitude: 1.5
         }, 1000);
         jatkaLinkki.style.display = 'inline-block'
+       localStorage.setItem('icao',kentta.ident)
    }
+
     else{
 
             jatkaLinkki.style.display = 'none';
