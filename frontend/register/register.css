@@ -25,3 +25,16 @@ body {
     a {
         color: white;
     }
+
+    .loginlinkki {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.loginlinkki:hover {
+    text-decoration: underline;
+}
