@@ -1,7 +1,7 @@
 from flask import Flask,request,jsonify
 from flask_cors import CORS
 from tietokanta import (luo_yhteys,pelaajan_lisays, pelaajan_tarkistus,
-lipun_update, sijainnin_paivitys, lentokentta, turvatarkastus_haku,matkalaukku_update, turvatarkastus_update)
+lipun_update, sijainnin_paivitys, lentokentta, turvatarkastus_haku,matkalaukku_update,matkalaukun_haku, turvatarkastus_update)
 app = Flask(__name__)
 CORS(app)
 
@@ -43,6 +43,20 @@ def luggage():
     matkalaukku_update(yhteys, matkustaja, laukku_maara)
 
     return jsonify({"message": "Matkatavarat päivitetty tietokantaan.", "luggage": laukku_maara})
+
+@app.route('/luggage_search', methods=['POST'])
+def luggage_search():
+    data = request.get_json()
+    matkustaja = data.get("username")
+    yhteys = luo_yhteys()
+
+    tulos = matkalaukun_haku(yhteys, matkustaja)
+
+    if tulos is None:
+        return jsonify({"error": "Player not found"}), 404
+
+    return jsonify({"luggage": tulos[0]})
+
 @app.route('/security/<matkustaja>/<int:arvo>')
 def security(matkustaja, arvo):
     if arvo not in (0, 1):
